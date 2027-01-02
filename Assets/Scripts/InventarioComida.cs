@@ -22,22 +22,55 @@ public class InventarioComida
 
     public void Recorridos() //InOrden, PostOrden e PreOrden
     {
+        Debug.Log("IN-ORDEN");
+        InOrden(comida);
+
+        Debug.Log(" PRE-ORDEN ");
+        PreOrden(comida);
+
+        Debug.Log("POST-ORDEN ");
+        PostOrden(comida);
+    }
+
+    private void  InOrden(NodoComida actual) //Izq - raiz - derecha
+    {
+        if (actual == null) 
+        {
+            return;
+  
+        }
+        InOrden(actual.izquierda);
+        Debug.Log(actual.CurrentAmount); // Cambia 'CurrentAmount' por el dato que queráis mostrar chicas, 
+        InOrden(actual.derecha);         // esta rojo porque en Nodo comida hay que hacer las variables 
+
+
 
     }
 
-    private void InOrden() //Izq - raiz - derecha
+    private void PreOrden(NodoComida actual) //raiz - derecha - izq
     {
+        if (actual == null)
+        {
+            return;
 
+        }
+
+        Debug.Log(actual.CurrentAmount);
+        PreOrden(actual.izquierda);
+        PreOrden(actual.derecha);
     }
 
-    private void PreOrden() //raiz - derecha - izq
+    private void PostOrden(NodoComida actual) // izq - derecha - raiz
     {
+        if (actual == null)
+        {
+            return;
 
-    }
+        }
 
-    private void PostOrden() // izq - derecha - raiz
-    {
-
+        PostOrden(actual.izquierda);
+        PostOrden(actual.derecha);
+        Debug.Log(actual.CurrentAmount);
     }
 
     public void Eliminacion() 
