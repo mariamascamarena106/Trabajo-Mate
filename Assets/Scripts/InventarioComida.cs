@@ -3,6 +3,7 @@ using UnityEngine;
 public class InventarioComida
 {
     private NodoComida comida;
+    private NodoComida comidaEncontrada;
 
 
     public InventarioComida() //Constructor
@@ -15,8 +16,34 @@ public class InventarioComida
 
     }
 
-    public void Busqueda()//Buscar un elemento dividiendo la lista en dos partiendo desde la raiz. 
+    public void Busqueda(NodoComida comida, int comidaBuscada) //Buscar un elemento dividiendo la lista en dos partiendo desde la raiz. 
     {
+
+        //comida buscada se refiere a que busca el Valor de la comida q se pide.
+
+        if(comida == null)
+        {
+            comidaEncontrada = null;
+            return;
+        }
+
+        if(comidaBuscada == comida.valor)
+        {
+            comidaEncontrada = comida;
+            return;
+        }
+
+
+        if(comidaBuscada > comida.valor)
+        {
+            Busqueda(comida.derecha, comidaBuscada);
+        }
+
+
+        if(comidaBuscada < comida.valor)
+        {
+            Busqueda(comida.izquierda, comidaBuscada);
+        }
 
     }
 
@@ -40,7 +67,7 @@ public class InventarioComida
   
         }
         InOrden(actual.izquierda);
-        Debug.Log(actual.CurrentAmount); // Cambia 'CurrentAmount' por el dato que queráis mostrar chicas, 
+        Debug.Log(actual.CurrentAmount); // Cambia 'CurrentAmount' por el dato que querï¿½is mostrar chicas, 
         InOrden(actual.derecha);         // esta rojo porque en Nodo comida hay que hacer las variables 
 
 
